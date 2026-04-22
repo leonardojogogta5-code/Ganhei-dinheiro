@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganhe Pix Assistindo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .app-container {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+        .header {
+            background: #00b894;
+            color: white;
+            padding: 20px;
+        }
+        .balance-card {
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .video-section {
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .video-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:disabled {
+            background: #ccc;
+        }
+        .saque-section {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        .status {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h2>App Lucro Rápido</h2>
+    </div>
+
+    <div class="balance-card">
+        Saldo: R$ <span id="saldo">0.00</span>
+    </div>
+
+    <div class="video-section">
+        <p>Assista ao vídeo para ganhar R$ 0,50</p>
+        <div class="video-placeholder" id="btn-video">
+            ▶️ CLIQUE PARA ASSISTIR
+        </div>
+        <p id="timer" style="display:none">Aguarde: <span id="seconds">10</span>s</p>
+    </div>
+
+    <div class="saque-section">
+        <h3>Sacar via PIX</h3>
+        <button onclick="solicitarSaque(10)">Sacar R$ 10,00</button>
+        <button onclick="solicitarSaque(50)">Sacar R$ 50,00</button>
+        <p class="status">Mínimo para saque: R$ 10,00</p>
+    </div>
+</div>
+
+<script>
+    let saldo Atual = 0.00;
+    const saldoDisplay = document.getElementById('saldo');
+    const btnVideo = document.getElementById('btn-video');
+    const timerDisplay = document.getElementById('timer');
+    const secondsDisplay = document.getElementById('seconds');
+
+    btnVideo.addEventListener('click', () => {
+        btnVideo.style.pointerEvents = 'none';
+        btnVideo.innerText = "Assistindo anúncio...";
+        timerDisplay.style.display = 'block';
+        
+        let timeLeft = 10;
+        const interval = setInterval(() => {
+            timeLeft--;
+            secondsDisplay.innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                finalizarVideo();
+            }
+        }, 1000);
+    });
+
+    function finalizarVideo() {
+        saldoAtual += 0.50;
+        saldoDisplay.innerText = saldoAtual.toFixed(2);
+        btnVideo.style.pointerEvents = 'auto';
+        btnVideo.innerText = "▶️ ASSISTIR NOVO VÍDEO";
+        timerDisplay.style.display = 'none';
+        secondsDisplay.innerText = '10';
+        alert("Parabéns! Você ganhou R$ 0,50");
+    }
+
+    function solicitarSaque(valor) {
+        if (saldoAtual >= valor) {
+            let chavePix = prompt("Digite sua chave PIX:");
+            if (chavePix) {
+                alert(`Solicitação de R$ ${valor} enviada com sucesso para a chave: ${chavePix}\nPrazo: 24 horas.`);
+                saldoAtual -= valor;
+                saldoDisplay.innerText = saldoAtual.toFixed(2);
+            }
+        } else {
+            alert("Saldo insuficiente para este saque!");
+        }
+    }
+</script>
+
+</body>
+</html>
